@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Payne's World | Link Hub</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="All things Payne Music / Payne's World – music, socials, videos, and more." />
+  <style>
+    :root {
+      --bg: #05030a;
+      --bg-alt: #130720;
+      --accent: #a855ff;
+      --accent-soft: #c084fc;
+      --text: #f9f5ff;
+      --muted: #c7b8ff;
+      --button-radius: 999px;
+      --shadow-soft: 0 14px 35px rgba(0,0,0,0.55);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text",
+        "Segoe UI", sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 12px;
+      background: linear-gradient(130deg, #05030a, #2a0a4f, #020107);
+      background-size: 260% 260%;
+      animation: gradientMove 18s ease-in-out infinite;
+      color: var(--text);
+    }
+
+    @keyframes gradientMove {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .site-logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+      font-size: 15px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(248,250,252,0.9);
+    }
+
+    .logo-mark {
+      width: 18px;
+      height: 18px;
+      border-radius: 999px;
+      background: conic-gradient(from 210deg, #a855ff, #ec4899, #22d3ee, #a855ff);
+      box-shadow: 0 0 14px rgba(168,85,255,0.7);
+    }
+
+    .logo-text {
+      background: linear-gradient(120deg, #e5e7eb, #c4b5fd, #a855ff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      font-weight: 600;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 460px;
+      background: linear-gradient(135deg, rgba(19,7,32,0.95), rgba(7,3,18,0.98));
+      border-radius: 28px;
+      box-shadow: var(--shadow-soft);
+      padding: 24px 22px 26px;
+      border: 1px solid rgba(168,85,255,0.25);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: -80px;
+      background:
+        radial-gradient(circle at 0% 0%, rgba(168, 85, 255, 0.26), transparent 55%),
+        radial-gradient(circle at 100% 100%, rgba(59, 130, 246, 0.22), transparent 55%);
+      opacity: 0.6;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .top {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .avatar-ring {
+      padding: 3px;
+      border-radius: 999px;
+      background: conic-gradient(from 220deg, #a855ff, #ec4899, #22d3ee, #a855ff);
+      animation: spinRing 26s linear infinite;
+    }
+
+    @keyframes spinRing {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .avatar {
+      width: 70px;
+      height: 70px;
+      border-radius: 999px;
+      overflow: hidden;
+      background: radial-gradient(circle at 30% 20%, #f9fafb, #a855ff 40%, #020617 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: inherit;
+    }
+
+    .top-text h1 {
+      font-size: 22px;
+      line-height: 1.2;
+      margin-bottom: 2px;
+    }
+
+    .handle {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .tagline {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 14px 0 16px;
+    }
+
+    .chip {
+      font-size: 11px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(199,184,255,0.45);
+      color: var(--muted);
+      background: rgba(5,3,10,0.7);
+      backdrop-filter: blur(6px);
+    }
+
+    .section-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: rgba(199,184,255,0.82);
+      margin-bottom: 7px;
+    }
+
+    .buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .btn-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 11px 13px;
+      border-radius: var(--button-radius);
+      border: 1px solid rgba(168,85,255,0.4);
+      background: radial-gradient(circle at top left, rgba(168,85,255,0.23), rgba(5,3,10,0.9));
+      color: var(--text);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      box-shadow: 0 7px 22px rgba(0,0,0,0.6);
+      transition: transform 0.12s ease-out, box-shadow 0.12s ease-out, border-color 0.12s ease-out, background 0.12s ease-out;
+    }
+
+    .btn-link span.label-main {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-link span.icon {
+      font-size: 18px;
+    }
+
+    .btn-link small {
+      font-size: 11px;
+      color: rgba(226,232,240,0.88);
+    }
+
+    .btn-link.primary {
+      border-color: #a855ff;
+      background: linear-gradient(120deg, #a855ff, #7c3aed);
+    }
+
+    .btn-link.primary small {
+      color: rgba(15,23,42,0.9);
+      font-weight: 600;
+    }
+
+    .btn-link:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 12px 28px rgba(0,0,0,0.75);
+      border-color: rgba(244,244,245,0.42);
+      background: radial-gradient(circle at top, rgba(248,250,252,0.12), rgba(5,3,10,0.95));
+    }
+
+    .btn-link.primary:hover {
+      background: linear-gradient(120deg, #c084fc, #8b5cf6);
+    }
+
+    .player-embed {
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 10px 28px rgba(0,0,0,0.7);
+      margin-bottom: 18px;
+    }
+
+    .player-embed iframe {
+      border: 0;
+    }
+
+    .scroll-row {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .scroll-row .btn-link {
+      min-width: 72%;
+      scroll-snap-align: center;
+    }
+
+    .scroll-hint {
+      font-size: 10px;
+      text-align: center;
+      color: rgba(199,184,255,0.8);
+      margin-top: 4px;
+      opacity: 0.9;
+      animation: swipeHint 1.8s ease-in-out 1.1s 3;
+    }
+
+    @keyframes swipeHint {
+      0% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      50% { transform: translateX(6px); }
+      75% { transform: translateX(-4px); }
+      100% { transform: translateX(0); }
+    }
+
+    .footer-note {
+      margin-top: 6px;
+      text-align: center;
+      font-size: 11px;
+      color: rgba(199,184,255,0.75);
+    }
+
+    .footer-note strong {
+      color: var(--accent-soft);
+      font-weight: 600;
+    }
+
+    @media (max-width: 480px) {
+      .card {
+        padding: 20px 16px 22px;
+        border-radius: 24px;
+      }
+      .avatar {
+        width: 64px;
+        height: 64px;
+      }
+      .top-text h1 {
+        font-size: 20px;
+      }
+      .btn-link {
+        font-size: 13px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Custom Payne logo area -->
+  <header class="site-logo">
+    <span class="logo-mark"></span>
+    <span class="logo-text">PAYNE'S WORLD</span>
+  </header>
+
+  <main class="card">
+    <section class="top">
+      <div class="avatar-ring">
+        <div class="avatar">
+          <img src="assets/profile.jpg" alt="Payne's World profile" />
+        </div>
+      </div>
+      <div class="top-text">
+        <h1>Payne's World</h1>
+        <div class="handle">@paynesworld</div>
+        <p class="tagline">Raw, real, and grateful I'm alive. 🎧 Independent artist, dad, and storyteller.</p>
+      </div>
+    </section>
+
+    <div class="chip-row">
+      <div class="chip">🎵 Payne Music</div>
+      <div class="chip">🎥 TikTok • Reels • Shorts</div>
+      <div class="chip">💜 Family • Faith • Healing</div>
+    </div>
+
+    <section>
+      <div class="section-label">Spotlight</div>
+      <div class="buttons">
+        <a class="btn-link primary" href="https://open.spotify.com/artist/2ExMwo5K6tSJyWnbl1HNPm" target="_blank">
+          <span class="label-main">
+            <span class="icon">🌌</span>
+            <span>
+              Latest Release
+              <br />
+              <small>Stream my newest track here</small>
+            </span>
+          </span>
+          <span>▶</span>
+        </a>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-label">Now Playing</div>
+      <div class="player-embed">
+        <iframe src="https://open.spotify.com/embed/artist/2ExMwo5K6tSJyWnbl1HNPm?utm_source=generator"
+          width="100%" height="152" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture">
+        </iframe>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-label">Listen</div>
+      <div class="scroll-row">
+        <a class="btn-link" href="https://open.spotify.com/artist/2ExMwo5K6tSJyWnbl1HNPm" target="_blank">
+          <span class="label-main">
+            <span class="icon">🟢</span>
+            <span>Spotify<br /><small>Follow & stream</small></span>
+          </span><span>↗</span>
+        </a>
+
+        <a class="btn-link" href="https://music.apple.com" target="_blank">
+          <span class="label-main">
+            <span class="icon">🍎</span>
+            <span>Apple Music<br /><small>Stream here</small></span>
+          </span><span>↗</span>
+        </a>
+
+        <a class="btn-link" href="https://soundcloud.com/payne-music13" target="_blank">
+          <span class="label-main">
+            <span class="icon">☁️</span>
+            <span>SoundCloud<br /><small>New drops & mixes</small></span>
+          </span><span>↗</span>
+        </a>
+
+        <a class="btn-link" href="https://www.bandlab.com/paynemusic13" target="_blank">
+          <span class="label-main">
+            <span class="icon">🎹</span>
+            <span>BandLab<br /><small>Behind the music</small></span>
+          </span><span>↗</span>
+        </a>
+      </div>
+      <div class="scroll-hint">⇆ swipe to see more</div>
+    </section>
+
+    <section>
+      <div class="section-label">Social</div>
+      <div class="buttons">
+        <a class="btn-link" href="https://www.tiktok.com/@paynesworld" target="_blank">
+          <span class="label-main">
+            <span class="icon">🎭</span>
+            <span>TikTok<br /><small>Shorts, real life & music</small></span>
+          </span><span>↗</span>
+        </a>
+
+        <a class="btn-link" href="https://youtube.com/@paynemusic13" target="_blank">
+          <span class="label-main">
+            <span class="icon">▶️</span>
+            <span>YouTube<br /><small>Videos & shorts</small></span>
+          </span><span>↗</span>
+        </a>
+
+        <a class="btn-link" href="https://www.instagram.com/paynesworld13/" target="_blank">
+          <span class="label-main">
+            <span class="icon">📸</span>
+            <span>Instagram<br /><small>Behind the scenes</small></span>
+          </span><span>↗</span>
+        </a>
+
+        <a class="btn-link" href="https://www.facebook.com/profile.php?id=61560988070274" target="_blank">
+          <span class="label-main">
+            <span class="icon">📘</span>
+            <span>Facebook<br /><small>Updates & community</small></span>
+          </span><span>↗</span>
+        </a>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-label">Connect</div>
+      <div class="buttons">
+        <a class="btn-link" href="mailto:paynemusic13@gmail.com">
+          <span class="label-main">
+            <span class="icon">📩</span>
+            <span>Booking / Business<br /><small>Email me</small></span>
+          </span><span>✉</span>
+        </a>
+
+        <a class="btn-link" href="#" onclick="alert('Merch coming soon 💜'); return false;">
+          <span class="label-main">
+            <span class="icon">🛒</span>
+            <span>Merch (Soon)<br /><small>Stay tuned</small></span>
+          </span><span>✨</span>
+        </a>
+      </div>
+    </section>
+
+    <p class="footer-note">
+      Built for <strong>Payne's World</strong> · Updated 2025
+    </p>
+  </main>
+</body>
+</html>
